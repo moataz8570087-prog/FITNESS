@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack Pro - Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f5f7fb; }
+        
+        .nav-bar { background: white; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 12px rgba(0,0,0,0.04); position: sticky; top: 0; z-index: 100; }
+        .logo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 20px; color: #1a5c2e; }
+        .nav-links { display: flex; gap: 8px; }
+        .nav-links a { text-decoration: none; padding: 8px 20px; border-radius: 40px; font-weight: 600; color: #475569; transition: all 0.2s; }
+        .nav-links a.active, .nav-links a:hover { background: #1a5c2e; color: white; }
+        .logout-btn { background: #fee2e2; border: none; padding: 8px 16px; border-radius: 40px; color: #dc2626; font-weight: 600; cursor: pointer; }
+        
+        .container { max-width: 1000px; margin: 0 auto; padding: 32px 20px 60px; }
+        .page-header { margin-bottom: 32px; }
+        .page-header h1 { font-size: 32px; color: #0f2b1d; }
+        .page-header p { color: #64748b; margin-top: 4px; }
+        
+        .profile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 24px; }
+        .profile-card { background: white; border-radius: 32px; padding: 28px; box-shadow: 0 4px 15px rgba(0,0,0,0.04); transition: all 0.3s; }
+        .profile-card:hover { transform: translateY(-2px); }
+        .profile-card h3 { font-size: 20px; margin-bottom: 20px; color: #0f2b1d; display: flex; align-items: center; gap: 10px; }
+        .profile-avatar { text-align: center; margin-bottom: 20px; }
+        .profile-avatar i { font-size: 80px; background: linear-gradient(135deg, #1a5c2e, #2ecc71); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .profile-name { text-align: center; font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+        .profile-email { text-align: center; color: #64748b; margin-bottom: 16px; }
+        .premium-status { text-align: center; background: #fef3c7; padding: 8px; border-radius: 40px; font-size: 13px; font-weight: 600; color: #b45309; display: inline-block; width: auto; margin: 0 auto; }
+        
+        .info-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid #f1f5f9; }
+        .info-label { font-weight: 600; color: #475569; }
+        .info-value { color: #1e293b; font-weight: 500; }
+        .edit-btn { background: #f1f5f9; border: none; padding: 6px 14px; border-radius: 30px; font-size: 12px; cursor: pointer; color: #1a5c2e; font-weight: 500; transition: all 0.2s; }
+        .edit-btn:hover { background: #1a5c2e; color: white; }
+        
+        .profile-actions { display: flex; gap: 16px; margin-top: 32px; }
+        .btn-danger { background: #fee2e2; color: #dc2626; border: none; padding: 14px 24px; border-radius: 60px; font-weight: 700; cursor: pointer; flex: 1; transition: all 0.2s; }
+        .btn-secondary { background: #e0e7ff; color: #4f46e5; border: none; padding: 14px 24px; border-radius: 60px; font-weight: 700; cursor: pointer; flex: 1; transition: all 0.2s; }
+        .btn-danger:hover, .btn-secondary:hover { transform: scale(0.98); }
+        
+        .goal-item { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #f1f5f9; }
+        .goal-label { font-weight: 600; color: #475569; }
+        .goal-value { font-weight: 700; color: #1a5c2e; font-size: 18px; }
+        
+        @media (max-width: 768px) { .profile-grid { grid-template-columns: 1fr; } .nav-links { display: none; } .profile-actions { flex-direction: column; } }
+    </style>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="logo"><i class="fas fa-apple-alt"></i> FitTrack Pro</div>
+        <div class="nav-links"><a href="dashboard.html">Nutrition</a><a href="shop.html">Shop</a><a href="premium.html">Premium</a><a href="profile.html" class="active">Profile</a></div>
+        <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Exit</button>
+    </nav>
+    <div class="container">
+        <div class="page-header"><h1><i class="fas fa-user-circle"></i> My Profile</h1><p>Manage your personal information and health data</p></div>
+        
+        <div class="profile-grid">
+            <div class="profile-card">
+                <div class="profile-avatar"><i class="fas fa-user-circle"></i></div>
+                <div class="profile-name" id="profileName">Loading...</div>
+                <div class="profile-email" id="profileEmail">loading@email.com</div>
+                <div style="text-align: center;"><span class="premium-status" id="premiumStatus"><i class="fas fa-star"></i> Free Member</span></div>
+            </div>
+            
+            <div class="profile-card">
+                <h3><i class="fas fa-id-card"></i> Personal Information</h3>
+                <div class="info-row"><span class="info-label"><i class="fas fa-user"></i> Full Name</span><span class="info-value" id="infoName">-</span><button class="edit-btn" onclick="editField('name')">Edit</button></div>
+                <div class="info-row"><span class="info-label"><i class="fas fa-envelope"></i> Email</span><span class="info-value" id="infoEmail">-</span></div>
+                <div class="info-row"><span class="info-label"><i class="fas fa-calendar"></i> Member Since</span><span class="info-value" id="memberSince">-</span></div>
+            </div>
+            
+            <div class="profile-card">
+                <h3><i class="fas fa-heartbeat"></i> Biometric Data</h3>
+                <div class="info-row"><span class="info-label"><i class="fas fa-birthday-cake"></i> Age</span><span class="info-value" id="profileAge">25 years</span><button class="edit-btn" onclick="editField('age')">Edit</button></div>
+                <div class="info-row"><span class="info-label"><i class="fas fa-ruler"></i> Height</span><span class="info-value" id="profileHeight">175 cm</span><button class="edit-btn" onclick="editField('height')">Edit</button></div>
+                <div class="info-row"><span class="info-label"><i class="fas fa-weight-scale"></i> Weight</span><span class="info-value" id="profileWeight">75 kg</span><button class="edit-btn" onclick="editField('weight')">Edit</button></div>
+                <div class="info-row"><span class="info-label"><i class="fas fa-running"></i> Activity Level</span><span class="info-value" id="profileActivity">Moderate</span><button class="edit-btn" onclick="editField('activity')">Edit</button></div>
+            </div>
+            
+            <div class="profile-card">
+                <h3><i class="fas fa-chart-simple"></i> Daily Nutrition Goals</h3>
+                <div class="goal-item"><span class="goal-label"><i class="fas fa-fire"></i> Calories</span><span class="goal-value" id="calGoal">2100 cal</span></div>
+                <div class="goal-item"><span class="goal-label"><i class="fas fa-dumbbell"></i> Protein</span><span class="goal-value" id="proteinGoal">140 g</span></div>
+                <div class="goal-item"><span class="goal-label"><i class="fas fa-bread-slice"></i> Carbs</span><span class="goal-value" id="carbsGoal">210 g</span></div>
+                <div class="goal-item"><span class="goal-label"><i class="fas fa-oil-can"></i> Fats</span><span class="goal-value" id="fatsGoal">56 g</span></div>
+            </div>
+        </div>
+        
+        <div class="profile-actions">
+            <button class="btn-danger" onclick="resetNutrition()"><i class="fas fa-trash-alt"></i> Reset Today's Nutrition</button>
+            <button class="btn-secondary" onclick="exportData()"><i class="fas fa-download"></i> Export All Data</button>
+        </div>
+    </div>
+    
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+        
+        function getToken() { return localStorage.getItem('token'); }
+        
+        function checkAuth() {
+            if (!getToken()) { window.location.href = 'index.html'; return false; }
+            return true;
+        }
+
+        async function fetchWithAuth(url, options = {}) {
+            const token = getToken();
+            const headers = { 'Content-Type': 'application/json', ...options.headers, 'Authorization': `Bearer ${token}` };
+            const response = await fetch(`${API_URL}${url}`, { ...options, headers });
+            if (response.status === 401) { localStorage.removeItem('token'); window.location.href = 'index.html'; throw new Error('Unauthorized'); }
+            return response;
+        }
+
+        let currentUser = JSON.parse(localStorage.getItem('user') || '{}');
+        let biometric = JSON.parse(localStorage.getItem('biometricData') || '{}');
+
+        function loadProfile() {
+            document.getElementById('profileName').innerText = currentUser.name || 'User';
+            document.getElementById('profileEmail').innerText = currentUser.email || '';
+            document.getElementById('infoName').innerText = currentUser.name || '-';
+            document.getElementById('infoEmail').innerText = currentUser.email || '-';
+            document.getElementById('memberSince').innerText = currentUser.joinDate ? new Date(currentUser.joinDate).toLocaleDateString() : 'New Member';
+            
+            document.getElementById('profileAge').innerText = biometric.age || '25 years';
+            document.getElementById('profileHeight').innerText = biometric.height || '175 cm';
+            document.getElementById('profileWeight').innerText = biometric.weight || '75 kg';
+            document.getElementById('profileActivity').innerText = biometric.activity || 'Moderate';
+            
+            const isPremium = currentUser.isPremium || localStorage.getItem('isPremium') === 'true';
+            if (isPremium) document.getElementById('premiumStatus').innerHTML = '<i class="fas fa-crown"></i> Premium Member';
+        }
+
+        function editField(field) {
+            let currentVal = '';
+            if (field === 'name') currentVal = currentUser.name;
+            else if (field === 'age') currentVal = document.getElementById('profileAge').innerText.replace(' years', '');
+            else if (field === 'height') currentVal = document.getElementById('profileHeight').innerText.replace(' cm', '');
+            else if (field === 'weight') currentVal = document.getElementById('profileWeight').innerText.replace(' kg', '');
+            else if (field === 'activity') currentVal = document.getElementById('profileActivity').innerText;
+            
+            let newVal = prompt(`Enter new ${field}:`, currentVal);
+            if (newVal && newVal.trim()) {
+                if (field === 'name') {
+                    currentUser.name = newVal;
+                    localStorage.setItem('user', JSON.stringify(currentUser));
+                    loadProfile();
+                } else {
+                    if (field === 'age') biometric.age = newVal + ' years';
+                    else if (field === 'height') biometric.height = newVal + ' cm';
+                    else if (field === 'weight') biometric.weight = newVal + ' kg';
+                    else if (field === 'activity') biometric.activity = newVal;
+                    localStorage.setItem('biometricData', JSON.stringify(biometric));
+                    loadProfile();
+                }
+            }
+        }
+
+        async function resetNutrition() {
+            if (confirm('⚠️ Are you sure? This will delete all meals logged today.')) {
+                try {
+                    const response = await fetchWithAuth('/meals/today');
+                    const meals = await response.json();
+                    for (const meal of meals) {
+                        await fetchWithAuth(`/meals/${meal._id}`, { method: 'DELETE' });
+                    }
+                    alert('✅ Nutrition data has been reset!');
+                } catch (error) {
+                    localStorage.setItem('nutritionData', JSON.stringify([]));
+                    alert('✅ Nutrition data has been reset (local mode)!');
+                }
+            }
+        }
+
+        function exportData() {
+            const exportObj = { user: currentUser, biometric, exportDate: new Date().toISOString() };
+            const dataStr = JSON.stringify(exportObj, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `fittrack_export_${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function logout() { localStorage.removeItem('token'); localStorage.removeItem('user'); window.location.href = 'index.html'; }
+
+        if (checkAuth()) {
+            loadProfile();
+        }
+    </script>
+</body>
+</html>

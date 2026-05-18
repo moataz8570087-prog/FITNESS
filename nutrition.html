@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack – Nutrition Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-apple-alt"></i>
+            <span>FitTrack</span>
+        </div>
+        <div class="nav-links">
+            <a href="nutrition.html" class="active"><i class="fas fa-chart-line"></i> Nutrition</a>
+            <a href="shop.html"><i class="fas fa-store"></i> Shop</a>
+            <a href="premium.html"><i class="fas fa-crown"></i> Premium</a>
+            <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+        </div>
+        <div class="nav-user">
+            <span id="userNameDisplay"></span>
+            <button onclick="logout()" class="logout-btn"><i class="fas fa-sign-out-alt"></i></button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <h1><i class="fas fa-utensils"></i> Nutrition Tracker</h1>
+            <p>Track your daily calories and macros</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card calories-card">
+                <div class="stat-icon"><i class="fas fa-fire"></i></div>
+                <div class="stat-value" id="totalCalories">0</div>
+                <div class="stat-label">Calories Consumed</div>
+                <div class="goal-info">Goal: 2100 cal</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="calProgress" style="width: 0%"></div>
+                </div>
+                <div class="remaining" id="remainingCalories">-2100 cal remaining</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-dumbbell"></i></div>
+                <div class="stat-value" id="totalProtein">0</div>
+                <div class="stat-label">Protein (g)</div>
+                <div class="goal-small">Goal: 140g | <span id="proteinRemaining">-140</span>g left</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-bread-slice"></i></div>
+                <div class="stat-value" id="totalCarbs">0</div>
+                <div class="stat-label">Carbs (g)</div>
+                <div class="goal-small">Goal: 210g | <span id="carbsRemaining">-210</span>g left</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-oil-can"></i></div>
+                <div class="stat-value" id="totalFats">0</div>
+                <div class="stat-label">Fats (g)</div>
+                <div class="goal-small">Goal: 56g | <span id="fatsRemaining">-56</span>g left</div>
+            </div>
+        </div>
+
+        <button class="btn-log" onclick="showAddMealModal()">
+            <i class="fas fa-plus-circle"></i> Log Meal
+        </button>
+
+        <div class="meals-section">
+            <h2><i class="fas fa-clock"></i> Today's Meals</h2>
+            <div id="mealsList" class="meals-list"></div>
+        </div>
+    </main>
+
+    <!-- Add Meal Modal -->
+    <div id="mealModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3><i class="fas fa-apple-alt"></i> Add Meal</h3>
+            <form id="mealForm">
+                <input type="text" id="mealName" placeholder="Meal name (e.g., Chicken Salad)" required>
+                <input type="number" id="mealCalories" placeholder="Calories" required>
+                <input type="number" id="mealProtein" placeholder="Protein (g)" required>
+                <input type="number" id="mealCarbs" placeholder="Carbs (g)" required>
+                <input type="number" id="mealFats" placeholder="Fats (g)" required>
+                <button type="submit" class="btn-primary">Add Meal</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let meals = [];
+        const DAILY_GOAL = 2100;
+        const MACROS = { protein: 140, carbs: 210, fats: 56 };
+
+        function loadData() {
+            const saved = localStorage.getItem('nutritionData');
+            if (saved) {
+                meals = JSON.parse(saved);
+            }
+            updateUI();
+        }
+
+        function saveData() {
+            localStorage.setItem('nutritionData', JSON.stringify(meals));
+        }
+
+        function updateUI() {
+            let totalCal = 0, totalProtein = 0, totalCarbs = 0, totalFats = 0;
+            meals.forEach(meal => {
+                totalCal += meal.calories;
+                totalProtein += meal.protein;
+                totalCarbs += meal.carbs;
+                totalFats += meal.fats;
+            });
+
+            document.getElementById('totalCalories').innerText = totalCal;
+            document.getElementById('totalProtein').innerText = totalProtein;
+            document.getElementById('totalCarbs').innerText = totalCarbs;
+            document.getElementById('totalFats').innerText = totalFats;
+
+            const percent = (totalCal / DAILY_GOAL) * 100;
+            document.getElementById('calProgress').style.width = Math.min(percent, 100) + '%';
+            const remaining = DAILY_GOAL - totalCal;
+            document.getElementById('remainingCalories').innerHTML = remaining >= 0 ? `-${remaining} cal remaining` : `+${Math.abs(remaining)} cal over`;
+
+            document.getElementById('proteinRemaining').innerText = MACROS.protein - totalProtein;
+            document.getElementById('carbsRemaining').innerText = MACROS.carbs - totalCarbs;
+            document.getElementById('fatsRemaining').innerText = MACROS.fats - totalFats;
+
+            const mealsDiv = document.getElementById('mealsList');
+            if (meals.length === 0) {
+                mealsDiv.innerHTML = '<div class="empty-state"><i class="fas fa-utensils"></i><p>No meals logged today</p></div>';
+            } else {
+                mealsDiv.innerHTML = meals.map((meal, idx) => `
+                    <div class="meal-item">
+                        <div class="meal-info">
+                            <strong>${meal.name}</strong>
+                            <small>${meal.calories} cal | P:${meal.protein}g C:${meal.carbs}g F:${meal.fats}g</small>
+                        </div>
+                        <button onclick="removeMeal(${idx})" class="delete-btn"><i class="fas fa-trash"></i></button>
+                    </div>
+                `).join('');
+            }
+            saveData();
+        }
+
+        function removeMeal(index) {
+            meals.splice(index, 1);
+            updateUI();
+        }
+
+        function showAddMealModal() {
+            document.getElementById('mealModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('mealModal').style.display = 'none';
+            document.getElementById('mealForm').reset();
+        }
+
+        document.getElementById('mealForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const meal = {
+                name: document.getElementById('mealName').value,
+                calories: parseInt(document.getElementById('mealCalories').value),
+                protein: parseInt(document.getElementById('mealProtein').value) || 0,
+                carbs: parseInt(document.getElementById('mealCarbs').value) || 0,
+                fats: parseInt(document.getElementById('mealFats').value) || 0
+            };
+            meals.push(meal);
+            updateUI();
+            closeModal();
+        });
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+
+        function displayUserName() {
+            const user = JSON.parse(localStorage.getItem('currentUser'));
+            if (user && document.getElementById('userNameDisplay')) {
+                document.getElementById('userNameDisplay').innerText = user.name.split(' ')[0];
+            }
+        }
+
+        loadData();
+        displayUserName();
+        window.onclick = (e) => { if (e.target === document.getElementById('mealModal')) closeModal(); };
+    </script>
+</body>
+</html>

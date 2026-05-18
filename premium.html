@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack Pro - Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #fef9e6 0%, #fff7e0 100%); min-height: 100vh; }
+        
+        .nav-bar { background: white; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 12px rgba(0,0,0,0.04); position: sticky; top: 0; z-index: 100; }
+        .logo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 20px; color: #1a5c2e; }
+        .nav-links { display: flex; gap: 8px; }
+        .nav-links a { text-decoration: none; padding: 8px 20px; border-radius: 40px; font-weight: 600; color: #475569; transition: all 0.2s; }
+        .nav-links a.active, .nav-links a:hover { background: #1a5c2e; color: white; }
+        .logout-btn { background: #fee2e2; border: none; padding: 8px 16px; border-radius: 40px; color: #dc2626; font-weight: 600; cursor: pointer; }
+        
+        .container { max-width: 1000px; margin: 0 auto; padding: 32px 20px 80px; }
+        
+        .hero-premium { background: linear-gradient(135deg, #f5af19, #f12711); border-radius: 48px; padding: 48px 40px; text-align: center; color: white; margin-bottom: 40px; }
+        .hero-premium h1 { font-size: 40px; font-weight: 800; margin-bottom: 12px; }
+        .hero-premium p { font-size: 18px; opacity: 0.95; }
+        .premium-badge { background: rgba(255,255,255,0.2); backdrop-filter: blur(8px); display: inline-block; padding: 6px 16px; border-radius: 60px; font-size: 13px; font-weight: 600; margin-bottom: 20px; }
+        
+        .features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 48px; }
+        .feature-card { background: white; border-radius: 24px; padding: 28px 20px; text-align: center; transition: all 0.3s; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .feature-card:hover { transform: translateY(-6px); box-shadow: 0 20px 30px -12px rgba(0,0,0,0.12); }
+        .feature-card i { font-size: 42px; background: linear-gradient(135deg, #f5af19, #f12711); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: 16px; }
+        .feature-card h3 { font-size: 18px; margin-bottom: 8px; color: #1e293b; }
+        .feature-card p { font-size: 13px; color: #64748b; }
+        
+        .pricing-card { background: white; border-radius: 48px; padding: 40px; text-align: center; max-width: 450px; margin: 0 auto; box-shadow: 0 20px 40px rgba(0,0,0,0.08); border: 1px solid rgba(245,175,25,0.2); }
+        .price-badge { background: #fef3c7; color: #b45309; padding: 6px 16px; border-radius: 40px; font-size: 12px; font-weight: 700; display: inline-block; margin-bottom: 20px; }
+        .price-amount { font-size: 56px; font-weight: 800; color: #1a5c2e; display: inline-flex; align-items: baseline; gap: 4px; }
+        .price-amount span { font-size: 20px; font-weight: 500; color: #64748b; }
+        .price-features { list-style: none; text-align: left; margin: 24px 0; padding: 0 20px; }
+        .price-features li { padding: 12px 0; border-bottom: 1px solid #f1f5f9; display: flex; align-items: center; gap: 12px; font-weight: 500; }
+        .price-features li i { color: #f5af19; font-size: 18px; width: 24px; }
+        .btn-upgrade { background: linear-gradient(135deg, #f5af19, #f12711); color: white; border: none; padding: 16px 32px; border-radius: 60px; font-size: 18px; font-weight: 700; cursor: pointer; width: 100%; transition: all 0.3s; }
+        .btn-upgrade:hover { transform: scale(0.98); box-shadow: 0 10px 25px rgba(245,175,25,0.4); }
+        .already-premium { background: #e8f5e9; color: #1a5c2e; padding: 12px; border-radius: 40px; text-align: center; font-weight: 600; margin-top: 20px; }
+        
+        @media (max-width: 800px) { .features-grid { grid-template-columns: repeat(2,1fr); } .hero-premium h1 { font-size: 28px; } }
+        @media (max-width: 600px) { .features-grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
+    </style>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="logo"><i class="fas fa-apple-alt"></i> FitTrack Pro</div>
+        <div class="nav-links"><a href="dashboard.html">Nutrition</a><a href="shop.html">Shop</a><a href="premium.html" class="active">Premium</a><a href="profile.html">Profile</a></div>
+        <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Exit</button>
+    </nav>
+    <div class="container">
+        <div class="hero-premium">
+            <div class="premium-badge"><i class="fas fa-crown"></i> Professional Nutrition Guidance</div>
+            <h1>Smart Fitness Coach Plus</h1>
+            <p>Get professional guidance from licensed nutritionists</p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card"><i class="fas fa-video"></i><h3>1-on-1 Video Consultations</h3><p>Live sessions with licensed nutritionists</p></div>
+            <div class="feature-card"><i class="fas fa-calendar-week"></i><h3>Personalized Meal Plans</h3><p>Custom diet plans based on your goals</p></div>
+            <div class="feature-card"><i class="fas fa-headset"></i><h3>24/7 Chat Support</h3><p>Direct messaging with your nutritionist</p></div>
+            <div class="feature-card"><i class="fas fa-chart-line"></i><h3>Weekly Check-ins</h3><p>Regular progress reviews and adjustments</p></div>
+        </div>
+        
+        <div class="pricing-card">
+            <div class="price-badge"><i class="fas fa-fire"></i> Limited Time Offer</div>
+            <div class="price-amount">$29.99<span>/month</span></div>
+            <div class="price-description" style="color: #64748b; margin: 12px 0;">Billed monthly • Cancel anytime</div>
+            <ul class="price-features">
+                <li><i class="fas fa-check-circle"></i> Unlimited video consultations</li>
+                <li><i class="fas fa-check-circle"></i> Custom meal plans weekly</li>
+                <li><i class="fas fa-check-circle"></i> Priority 24/7 support</li>
+                <li><i class="fas fa-check-circle"></i> Access to premium recipes library</li>
+                <li><i class="fas fa-check-circle"></i> Body composition tracking</li>
+            </ul>
+            <button class="btn-upgrade" id="upgradeBtn" onclick="upgradePremium()"><i class="fas fa-rocket"></i> Upgrade to FitTrack Plus</button>
+            <div id="premiumStatusMsg"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+
+        function getToken() { return localStorage.getItem('token'); }
+        
+        function checkAuth() {
+            if (!getToken()) { window.location.href = 'index.html'; return false; }
+            return true;
+        }
+
+        async function fetchWithAuth(url, options = {}) {
+            const token = getToken();
+            const headers = { 'Content-Type': 'application/json', ...options.headers, 'Authorization': `Bearer ${token}` };
+            const response = await fetch(`${API_URL}${url}`, { ...options, headers });
+            if (response.status === 401) { localStorage.removeItem('token'); window.location.href = 'index.html'; throw new Error('Unauthorized'); }
+            return response;
+        }
+
+        async function upgradePremium() {
+            try {
+                const response = await fetchWithAuth('/users/upgrade', { method: 'PUT' });
+                const data = await response.json();
+                if (response.ok) {
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    document.getElementById('upgradeBtn').style.display = 'none';
+                    document.getElementById('premiumStatusMsg').innerHTML = '<div class="already-premium"><i class="fas fa-crown"></i> You are now a Premium Member! Enjoy all features.</div>';
+                    alert('✨ Welcome to FitTrack Plus! ✨\n\nYou now have access to:\n✓ 1-on-1 Video Consultations\n✓ Personalized Meal Plans\n✓ 24/7 Chat Support\n✓ Weekly Check-ins');
+                } else {
+                    alert(data.error || 'Upgrade failed');
+                }
+            } catch (error) {
+                alert('Demo mode: Premium activated! (Backend not connected)');
+                localStorage.setItem('isPremium', 'true');
+                const user = JSON.parse(localStorage.getItem('user') || '{}');
+                user.isPremium = true;
+                localStorage.setItem('user', JSON.stringify(user));
+                document.getElementById('upgradeBtn').style.display = 'none';
+                document.getElementById('premiumStatusMsg').innerHTML = '<div class="already-premium"><i class="fas fa-crown"></i> You are a Premium Member!</div>';
+            }
+        }
+
+        function checkPremiumStatus() {
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            if (user.isPremium || localStorage.getItem('isPremium') === 'true') {
+                document.getElementById('upgradeBtn').style.display = 'none';
+                document.getElementById('premiumStatusMsg').innerHTML = '<div class="already-premium"><i class="fas fa-crown"></i> You are a Premium Member! Enjoy all features.</div>';
+            }
+        }
+
+        function logout() { localStorage.removeItem('token'); localStorage.removeItem('user'); window.location.href = 'index.html'; }
+
+        if (checkAuth()) {
+            checkPremiumStatus();
+        }
+    </script>
+</body>
+</html>
